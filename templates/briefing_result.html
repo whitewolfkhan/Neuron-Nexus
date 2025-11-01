@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Briefing Result - NeuronNexus</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/custom.css') }}">
+    <style>
+        .entity-badge {
+            margin: 0.25rem;
+            padding: 0.5rem;
+            border-radius: 1rem;
+            font-size: 0.875rem;
+        }
+        .positive-sentiment {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        .negative-sentiment {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        .neutral-sentiment {
+            background-color: #e2e3e5;
+            color: #383d41;
+        }
+        .question-card {
+            margin-bottom: 1rem;
+            border-left: 4px solid var(--primary-color);
+        }
+        .report-section {
+            margin-bottom: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <nav class="navbar navbar-expand-lg navbar-dark mb-4 rounded">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="/">NeuronNexus</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="/">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/custom_workflow">Custom Workflow</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/history">History</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/about">About</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Advanced Functions
+                            </a>
+                            <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                                <li><a class="dropdown-item" href="/executive_briefing">Executive Briefing</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+                </div>
+            </div>
+        </nav>
+
+        <div class="row">
+            <div class="col-md-10 mx-auto">
+                <div class="card mb-4">
+                    <div class="card-header bg-success text-white">
+                        <h2 class="mb-0">{{ task.result.final_result.last_result.report.title }}</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <strong>Document:</strong> {{ task.input }}
+                            </div>
+                            <div class="col-md-6">
+                                <strong>Generated:</strong> {{ task.timestamp }}
+                            </div>
+                        </div>
+                        
+                        <div class="report-section">
+                            <h3>Executive Summary</h3>
+                            <p>{{ task.result.final_result.last_result.report.summary }}</p>
+                        </div>
+                        
+                        <div class="report-section">
+                            <h3>Key Entities</h3>
+                            <div>
+                                {% for entity in task.result.final_result.last_result.report.key_entities %}
+                                <span class="badge bg-secondary entity-badge">{{ entity.name }} ({{ entity.type }})</span>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        
+                        <div class="report-section">
+                            <h3>Entity Sentiments</h3>
+                            <div>
+                                {% for entity in task.result.final_result.last_result.report.entity_sentiments %}
+                                <span class="badge entity-badge {{ entity.sentiment }}-sentiment">{{ entity.name }}: {{ entity.sentiment }}</span>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        
+                        <div class="report-section">
+                            <h3>Strategic Insights</h3>
+                            {% for qa in task.result.final_result.last_result.report.strategic_insights %}
+                            <div class="card question-card">
+                                <div class="card-body">
+                                    <h5>{{ qa.question }}</h5>
+                                    <p>{{ qa.answer }}</p>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                        
+                        <div class="report-section">
+                            <h3>Recommendations</h3>
+                            <p>{{ task.result.final_result.last_result.report.recommendations }}</p>
+                        </div>
+                        
+                        <div class="mt-4 d-grid gap-2 d-md-flex">
+                            <a href="/executive_briefing" class="btn btn-primary">Generate Another Briefing</a>
+                            <a href="/" class="btn btn-outline-primary">Back to Home</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Result - NeuronNexus</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/custom.css') }}">
+</head>
+<body>
+    <div class="container">
+        <nav class="navbar navbar-expand-lg navbar-dark mb-4 rounded">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="/">NeuronNexus</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="/">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/custom_workflow">Custom Workflow</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/history">History</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/about">About</a>
+                        </li>
+
+                        <!-- Add this to the navbar in all templates -->
+<li class="nav-item dropdown">
+    <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+        Advanced Functions
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+        <li><a class="dropdown-item" href="/executive_briefing">Executive Briefing</a></li>
+    </ul>
+</li>
+                    </ul>
+                    <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+                </div>
+            </div>
+        </nav>
+
+        <div class="row">
+            <div class="col-md-10 mx-auto">
+                <div class="card mb-4">
+                    <div class="card-header bg-success text-white">
+                        <h2 class="mb-0">Workflow Execution Result</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <strong>Workflow:</strong> {{ task.workflow }}
+                            </div>
+                            <div class="col-md-6">
+                                <strong>Timestamp:</strong> {{ task.timestamp }}
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <strong>Input Data:</strong>
+                            {% if task.workflow == 'image_analysis' and task.input.image_base64 %}
+                                <div class="mt-2">
+                                    <img src="data:image/jpeg;base64,{{ task.input.image_base64 }}" class="img-fluid rounded" alt="Uploaded Image" style="max-height: 300px;">
+                                    {% if task.input.description %}
+                                    <p class="mt-2"><strong>Description:</strong> {{ task.input.description }}</p>
+                                    {% endif %}
+                                </div>
+                            {% else %}
+                                <pre>{{ task.input }}</pre>
+                            {% endif %}
+                        </div>
+                        
+                        <h4>Execution Steps:</h4>
+                        {% for result in task.result.results %}
+                        <div class="step-card card">
+                            <div class="card-body">
+                                <h5 class="card-title">Step {{ loop.index }}: {{ result.model }}</h5>
+                                
+                                {% if result.model == 'Image Recognizer' and result.image_base64 %}
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <img src="data:image/jpeg;base64,{{ result.image_base64 }}" class="img-fluid rounded" alt="Analyzed Image" style="max-height: 200px;">
+                                        </div>
+                                        <div class="col-md-6">
+                                            <pre>{{ result | tojson(indent=2) }}</pre>
+                                        </div>
+                                    </div>
+                                {% else %}
+                                    <pre>{{ result | tojson(indent=2) }}</pre>
+                                {% endif %}
+                            </div>
+                        </div>
+                        {% endfor %}
+                        
+                        <div class="mt-4 d-grid gap-2 d-md-flex">
+                            <a href="/" class="btn btn-primary">Execute Another Workflow</a>
+                            <a href="/custom_workflow" class="btn btn-outline-primary">Create Custom Workflow</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Executive Briefing - NeuronNexus</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/custom.css') }}">
+    <style>
+        .feature-card {
+            transition: transform 0.3s, box-shadow 0.3s;
+            height: 100%;
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        .workflow-step {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding: 0.5rem;
+            border-radius: 0.5rem;
+            transition: background-color 0.3s;
+        }
+        .workflow-step:hover {
+            background-color: var(--code-bg);
+        }
+        .step-number {
+            background-color: var(--primary-color);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            font-weight: bold;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+        .workflow-diagram {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 0.5rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+        .hero-section {
+            background: linear-gradient(135deg, #1a5fa0 0%, #4a1a8a 100%);
+            color: white;
+            padding: 3rem 0;
+            margin-bottom: 2rem;
+            border-radius: 0.5rem;
+        }
+        .card-header h3 {
+            margin-bottom: 0;
+        }
+        .form-text {
+            color: var(--secondary-color);
+        }
+        [data-theme="dark"] .form-text {
+            color: rgba(255, 255, 255, 0.7);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <nav class="navbar navbar-expand-lg navbar-dark mb-4 rounded">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="/">NeuronNexus</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="/">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/custom_workflow">Custom Workflow</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/history">History</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/about">About</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle active" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Advanced Functions
+                            </a>
+                            <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                                <li><a class="dropdown-item active" href="/executive_briefing">Executive Briefing</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+                </div>
+            </div>
+        </nav>
+
+        <div class="hero-section text-center">
+            <h1 class="display-4">Executive Briefing Generator</h1>
+            <p class="lead">Transform complex documents into actionable insights in seconds</p>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ 'danger' if category == 'error' else 'success' }} alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <div class="row">
+            <div class="col-md-8 mx-auto">
+                <div class="card mb-4">
+                    <div class="card-header bg-primary text-white">
+                        <h3 class="mb-0">Generate Executive Briefing</h3>
+                    </div>
+                    <div class="card-body">
+                        <form action="/generate_briefing" method="post" enctype="multipart/form-data">
+                            <div class="mb-3">
+                                <label for="document_file" class="form-label">Upload Document</label>
+                                <input class="form-control" type="file" id="document_file" name="document_file" accept=".pdf,.txt,.docx,.doc" required>
+                                <div class="form-text">Supported formats: PDF, TXT, DOCX, DOC (Max size: 5MB)</div>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary w-100">
+                                <span id="submit-text">Generate Briefing</span>
+                                <span id="submit-spinner" class="spinner-border spinner-border-sm ms-2" role="status" aria-hidden="true" style="display: none;"></span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="card mb-4">
+                    <div class="card-header bg-info text-white">
+                        <h3 class="mb-0">How It Works: The NeuronNexus Workflow</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="workflow-diagram">
+                            <div class="workflow-step">
+                                <div class="step-number">1</div>
+                                <div><strong>OCR/PDF Parser:</strong> Extracts all raw text from your uploaded document.</div>
+                            </div>
+                            <div class="workflow-step">
+                                <div class="step-number">2</div>
+                                <div><strong>Chunking & Summarization:</strong> Breaks down the long text and creates a concise overview.</div>
+                            </div>
+                            <div class="workflow-step">
+                                <div class="step-number">3</div>
+                                <div><strong>Entity Recognition:</strong> Identifies key companies, people, products, and locations.</div>
+                            </div>
+                            <div class="workflow-step">
+                                <div class="step-number">4</div>
+                                <div><strong>Sentiment Analysis:</strong> Analyzes the sentiment associated with each identified entity.</div>
+                            </div>
+                            <div class="workflow-step">
+                                <div class="step-number">5</div>
+                                <div><strong>Question Answering:</strong> Answers strategic questions about the content.</div>
+                            </div>
+                            <div class="workflow-step">
+                                <div class="step-number">6</div>
+                                <div><strong>Report Generator:</strong> Weaves all information into a clean, one-page briefing.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card mb-4">
+                    <div class="card-header bg-warning text-dark">
+                        <h3 class="mb-0">Sample Document</h3>
+                    </div>
+                    <div class="card-body">
+                        <p>Don't have a document to test? Download our sample quantum computing report:</p>
+                        <a href="{{ url_for('static', filename='sample_document.txt') }}" class="btn btn-warning" download>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" class="me-2">
+                                <path d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5z"/>
+                                <path d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708l3 3z"/>
+                            </svg>
+                            Download Sample Document
+                        </a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header bg-secondary text-white">
+                        <h3 class="mb-0">Key Features</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <div class="card h-100 feature-card">
+                                    <div class="card-body">
+                                        <h5 class="card-title">📊 Comprehensive Analysis</h5>
+                                        <p class="card-text">Extracts key information, entities, and sentiments from your documents.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="card h-100 feature-card">
+                                    <div class="card-body">
+                                        <h5 class="card-title">🎯 Strategic Insights</h5>
+                                        <p class="card-text">Answers critical questions to provide actionable business intelligence.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="card h-100 feature-card">
+                                    <div class="card-body">
+                                        <h5 class="card-title">⏱️ Time Saving</h5>
+                                        <p class="card-text">Transforms hours of reading and analysis into a 30-second automated process.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="card h-100 feature-card">
+                                    <div class="card-body">
+                                        <h5 class="card-title">📋 Professional Output</h5>
+                                        <p class="card-text">Generates a clean, well-formatted briefing ready for executive review.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.querySelector('form');
+            const submitBtn = document.getElementById('submit-text');
+            const submitSpinner = document.getElementById('submit-spinner');
+            
+            if (form) {
+                form.addEventListener('submit', function() {
+                    submitBtn.textContent = 'Processing...';
+                    submitSpinner.style.display = 'inline-block';
+                    form.querySelector('button[type="submit"]').disabled = true;
+                });
+            }
+        });
+    </script>
+</body>
+</html>

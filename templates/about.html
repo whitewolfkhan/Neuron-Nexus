@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - NeuronNexus</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/custom.css') }}">
+</head>
+<body>
+    <div class="container">
+        <nav class="navbar navbar-expand-lg navbar-dark mb-4 rounded">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="/">NeuronNexus</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="/">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/custom_workflow">Custom Workflow</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/history">History</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="/about">About</a>
+                        </li>
+
+                        <!-- Add this to the navbar in all templates -->
+<li class="nav-item dropdown">
+    <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+        Advanced Functions
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+        <li><a class="dropdown-item" href="/executive_briefing">Executive Briefing</a></li>
+    </ul>
+</li>
+                    </ul>
+                    <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+                </div>
+            </div>
+        </nav>
+
+        <div class="hero-section text-center mb-4">
+            <h1 class="display-4">About NeuronNexus</h1>
+            <p class="lead">An AI orchestration system that connects and manages multiple AI models</p>
+        </div>
+
+        <div class="row">
+            <div class="col-md-10 mx-auto">
+                <div class="card mb-4">
+                    <div class="card-header bg-primary text-white">
+                        <h2 class="mb-0">What is NeuronNexus?</h2>
+                    </div>
+                    <div class="card-body">
+                        <p>At its heart, <strong>NeuronNexus</strong> is not a single AI model; it is a <strong>system or architecture designed to connect, manage, and orchestrate multiple AI models.</strong></p>
+                        
+                        <p>Think of it this way:</p>
+                        <ul>
+                            <li>A single AI model, like GPT-4 or a sentiment analyzer, is like a brilliant specialist. It's an expert in one specific task (writing, analyzing, identifying images, etc.).</li>
+                            <li><strong>NeuronNexus</strong> is the <strong>mission control center</strong> or the <strong>project manager</strong> that assembles and directs a team of these specialists to solve a much larger, more complex problem.</li>
+                        </ul>
+                        
+                        <p>The name itself gives us the clues:</p>
+                        <ul>
+                            <li><strong>Neuron:</strong> Represents the individual AI components, the building blocks of intelligence, inspired by the neurons in a brain.</li>
+                            <li><strong>Nexus:</strong> Means a central connection point, a hub, or a focal point where links converge.</li>
+                        </ul>
+                        
+                        <p>So, <strong>NeuronNexus is the hub where different "neurons" (AI models) connect and collaborate.</strong></p>
+                    </div>
+                </div>
+
+                <div class="card mb-4">
+                    <div class="card-header bg-info text-white">
+                        <h2 class="mb-0">The Analogy: An Expert Team vs. a Single Genius</h2>
+                    </div>
+                    <div class="card-body">
+                        <p>Imagine you have an incredibly complex task, like planning and executing a mission to build a research base on Mars.</p>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <div class="card h-100">
+                                    <div class="card-header bg-warning text-dark">
+                                        <h4 class="mb-0">The Single AI Approach</h4>
+                                    </div>
+                                    <div class="card-body">
+                                        <p>This is like asking one genius to do everything. This genius needs to be an astrophysicist, a rocket engineer, a biologist, a geologist, and a project manager all at once. While brilliant, they would be overwhelmed and might not be an expert in every single detail.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="card h-100">
+                                    <div class="card-header bg-success text-white">
+                                        <h4 class="mb-0">The NeuronNexus Approach</h4>
+                                    </div>
+                                    <div class="card-body">
+                                        <p>This is like assembling a team of world-class experts:</p>
+                                        <ul>
+                                            <li>An <strong>Astrophysics AI</strong> to calculate the trajectory.</li>
+                                            <li>A <strong>Rocketry AI</strong> to design the engines.</li>
+                                            <li>A <strong>Biology AI</strong> to plan life support.</li>
+                                            <li>A <strong>Logistics AI</strong> to manage the supply chain.</li>
+                                        </ul>
+                                        <p>The <strong>NeuronNexus</strong> is the project manager that understands the overall mission.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card mb-4">
+                    <div class="card-header bg-secondary text-white">
+                        <h2 class="mb-0">What a NeuronNexus Actually Does</h2>
+                    </div>
+                    <div class="card-body">
+                        <p>A NeuronNexus system performs several key functions:</p>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <div class="d-flex align-items-center mb-3">
+                                    <div class="feature-icon me-3">🎯</div>
+                                    <div>
+                                        <h4>Orchestration</h4>
+                                        <p>Acts as a conductor for an AI orchestra. It decides which model to use for which part of a task and in what order.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="d-flex align-items-center mb-3">
+                                    <div class="feature-icon me-3">🔄</div>
+                                    <div>
+                                        <h4>Data Routing & Transformation</h4>
+                                        <p>Ensures that the output from one model is formatted correctly to be the input for the next.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="d-flex align-items-center mb-3">
+                                    <div class="feature-icon me-3">🔗</div>
+                                    <div>
+                                        <h4>Aggregation & Synthesis</h4>
+                                        <p>Takes the results from multiple models and combines them into a single, unified answer.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="d-flex align-items-center mb-3">
+                                    <div class="feature-icon me-3">🧠</div>
+                                    <div>
+                                        <h4>Memory & Context Management</h4>
+                                        <p>Maintains a persistent memory or context of the entire task, allowing individual models to refer back to earlier steps.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card mb-4">
+                    <div class="card-header bg-success text-white">
+                        <h2 class="mb-0">How to Use NeuronNexus</h2>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="section-title">Getting Started</h3>
+                        <ol>
+                            <li>Navigate to the <a href="/">Home page</a> to see available pre-defined workflows.</li>
+                            <li>Select a workflow that matches your needs.</li>
+                            <li>Provide input data in the text area.</li>
+                            <li>Click "Execute Workflow" to run the selected workflow.</li>
+                            <li>View the results on the results page, which shows each step of the process.</li>
+                        </ol>
+
+                        <h3 class="section-title">Creating Custom Workflows</h3>
+                        <ol>
+                            <li>Go to the <a href="/custom_workflow">Custom Workflow</a> page.</li>
+                            <li>Enter a name for your workflow.</li>
+                            <li>Specify the number of steps in your workflow.</li>
+                            <li>For each step, select a model and provide parameters in JSON format.</li>
+                            <li>Optionally provide input data to execute the workflow immediately.</li>
+                            <li>Click "Create Workflow" to save and optionally execute your custom workflow.</li>
+                        </ol>
+
+                        <h3 class="section-title">Viewing History</h3>
+                        <ol>
+                            <li>Go to the <a href="/history">History</a> page to see all previously executed workflows.</li>
+                            <li>Click "View Result" to expand and see the details of any previous execution.</li>
+                        </ol>
+
+                        <h3 class="section-title">Example Workflow</h3>
+                        <p>Let's say you want to analyze customer feedback:</p>
+                        <div class="code-block">
+                            <strong>Workflow:</strong> analyze_sentiment<br>
+                            <strong>Input:</strong> "The product is great but the shipping was slow."<br>
+                            <strong>Result:</strong> The system will use the Text Classification model to determine the sentiment of the feedback.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card mb-4">
+                    <div class="card-header bg-dark text-white">
+                        <h2 class="mb-0">Why is this Concept so Important?</h2>
+                    </div>
+                    <div class="card-body">
+                        <p>Building a NeuronNexus is the key to creating AI systems that are more powerful, reliable, and capable than any single model.</p>
+                        
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <div class="card h-100">
+                                    <div class="card-body text-center">
+                                        <h4>⚡ Efficiency</h4>
+                                        <p>Instead of trying to build one impossibly large "God Model" that does everything, you can use smaller, specialized models that are faster and cheaper to run for specific tasks.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <div class="card h-100">
+                                    <div class="card-body text-center">
+                                        <h4>🎯 Accuracy</h4>
+                                        <p>You can use the best-in-class model for each specific job. You can use a sentiment analyzer that is the absolute best at sentiment, and a summarizer that is the best at summarizing.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <div class="card h-100">
+                                    <div class="card-body text-center">
+                                        <h4>🔧 Scalability & Flexibility</h4>
+                                        <p>If a new, better model for a specific task comes out, you can simply swap it into the Nexus without having to rebuild the entire system.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center mb-4">
+                    <a href="/" class="btn btn-primary btn-lg">Try NeuronNexus Now</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
